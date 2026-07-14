@@ -7,56 +7,62 @@
 <title>(주)호인 통합 단가표</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f4f5f7;color:#1a1a1a;font-size:15px}
-header{background:#1f2937;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20}
-header h1{margin:0;font-size:17px;font-weight:600}
-header .sub{font-size:12px;color:#9ca3af;margin-top:2px}
-.wrap{padding:12px;max-width:1400px;margin:0 auto}
-.panel{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-#q{width:100%;padding:12px 14px;font-size:16px;border:2px solid #d1d5db;border-radius:8px;outline:none}
-#q:focus{border-color:#2563eb}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{padding:6px 11px;border-radius:999px;border:1px solid #d1d5db;background:#fff;font-size:13px;cursor:pointer;user-select:none}
-.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
-.chip.t.on{background:#059669;border-color:#059669}
-.lbl{font-size:12px;color:#6b7280;margin:10px 0 4px;font-weight:600}
-.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row2 input[type=number]{width:110px;padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:14px}
-select{padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:14px;background:#fff}
-.count{font-size:13px;color:#6b7280;margin:4px 2px 8px}
-.card{background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.07);border-left:4px solid #2563eb}
+body{margin:0;font-family:-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#eef0f4;color:#111827;font-size:16px;line-height:1.5}
+header{background:#111827;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:19px;font-weight:700}
+header .sub{font-size:13px;color:#d1d5db;margin-top:3px}
+.wrap{padding:12px;max-width:1500px;margin:0 auto}
+.panel{background:#fff;border:1px solid #d6dae1;border-radius:10px;padding:14px;margin-bottom:14px}
+#q{width:100%;padding:14px 16px;font-size:17px;font-weight:500;border:2px solid #9ca3af;border-radius:8px;outline:none;color:#111827}
+#q::placeholder{color:#6b7280}
+#q:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{padding:9px 14px;border-radius:8px;border:1.5px solid #b6bcc6;background:#fff;font-size:15px;font-weight:600;color:#374151;cursor:pointer;user-select:none}
+.chip:hover{border-color:#6b7280}
+.chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.chip.t.on{background:#047857;border-color:#047857;color:#fff}
+.lbl{font-size:14px;color:#374151;margin:14px 0 6px;font-weight:700}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row2 input[type=number]{width:120px;padding:10px;border:1.5px solid #b6bcc6;border-radius:8px;font-size:16px;color:#111827}
+.row2 input::placeholder{color:#6b7280}
+select{padding:10px;border:1.5px solid #b6bcc6;border-radius:8px;font-size:16px;background:#fff;color:#111827;font-weight:600}
+.ck{font-size:15px;font-weight:600;color:#374151;display:flex;align-items:center;gap:5px;cursor:pointer}
+.ck input{width:18px;height:18px}
+.count{font-size:15px;color:#374151;font-weight:700;margin:6px 2px 10px}
+.card{background:#fff;border:1px solid #cfd4dc;border-left:5px solid #1d4ed8;border-radius:10px;padding:14px 16px;margin-bottom:10px}
 .card.nocost{border-left-color:#9ca3af}
-.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.c-name{font-weight:700;font-size:15px;line-height:1.35}
-.c-brand{font-size:12px;color:#2563eb;font-weight:600}
-.c-price{font-size:18px;font-weight:700;color:#111;white-space:nowrap;text-align:right}
-.c-price small{display:block;font-size:11px;color:#6b7280;font-weight:500}
-.c-meta{font-size:12.5px;color:#4b5563;margin-top:6px;line-height:1.6}
-.c-meta b{color:#374151;font-weight:600}
-.cost{color:#b45309}
-.tag{display:inline-block;background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:4px;font-size:11px;margin-left:6px}
-.est{background:#eff6ff;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:13px}
-.est b{color:#1d4ed8;font-size:15px}
-.none{text-align:center;padding:40px;color:#9ca3af}
-footer{text-align:center;padding:20px;font-size:11.5px;color:#9ca3af;line-height:1.6}
-#gate{position:fixed;inset:0;background:#1f2937;display:flex;align-items:center;justify-content:center;z-index:100}
-#gate .box{background:#fff;padding:28px 24px;border-radius:12px;width:300px;text-align:center}
-#gate h2{margin:0 0 4px;font-size:17px}
-#gate p{margin:0 0 16px;font-size:12.5px;color:#6b7280}
-#pw{width:100%;padding:12px;font-size:18px;text-align:center;letter-spacing:4px;border:2px solid #d1d5db;border-radius:8px;outline:none}
-#pw:focus{border-color:#2563eb}
-#go{width:100%;margin-top:10px;padding:12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.c-brand{font-size:14px;color:#1d4ed8;font-weight:800;letter-spacing:-.2px}
+.c-name{font-weight:800;font-size:18px;line-height:1.35;color:#111827;margin-top:2px}
+.c-price{font-size:25px;font-weight:800;color:#111827;white-space:nowrap;text-align:right;letter-spacing:-.5px}
+.c-price small{display:block;font-size:13px;color:#4b5563;font-weight:700;letter-spacing:0}
+.c-meta{font-size:15px;color:#374151;margin-top:9px;line-height:1.75;border-top:1px solid #e5e7eb;padding-top:8px}
+.c-meta b{color:#6b7280;font-weight:700;font-size:13px;text-transform:uppercase;margin-right:2px}
+.cost{color:#b45309;font-weight:700}
+.tag{display:inline-block;background:#fde68a;color:#78350f;padding:2px 8px;border-radius:5px;font-size:13px;font-weight:700;margin-left:7px;vertical-align:middle}
+.est{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;color:#1e3a8a;font-weight:600}
+.est b{color:#1e3a8a;font-size:19px;font-weight:800}
+.none{text-align:center;padding:50px;color:#4b5563;font-size:16px;font-weight:600}
+footer{text-align:center;padding:22px;font-size:13px;color:#4b5563;line-height:1.8}
+footer b{color:#b91c1c}
+#gate{position:fixed;inset:0;background:#111827;display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+#gate .box{background:#fff;padding:30px 26px;border-radius:12px;width:320px;text-align:center}
+#gate h2{margin:0 0 6px;font-size:19px;font-weight:800}
+#gate p{margin:0 0 18px;font-size:14px;color:#4b5563}
+#pw{width:100%;padding:14px;font-size:18px;text-align:center;letter-spacing:2px;border:2px solid #9ca3af;border-radius:8px;outline:none}
+#pw:focus{border-color:#1d4ed8}
+#go{width:100%;margin-top:12px;padding:14px;background:#1d4ed8;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
 #go:disabled{background:#9ca3af}
-#err{color:#dc2626;font-size:13px;margin-top:10px;min-height:18px}
+#err{color:#b91c1c;font-size:14px;font-weight:600;margin-top:12px;min-height:20px}
 #app{display:none}
-@media(min-width:900px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{margin-bottom:0}}
+@media(min-width:900px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{margin-bottom:0}}
 </style>
 </head>
 <body>
 <div id="gate"><div class="box">
   <h2>(주)호인 단가표</h2>
   <p>사내용 · 비밀번호를 입력하세요</p>
-  <input id="pw" type="password" autocomplete="off" style="letter-spacing:2px">
+  <input id="pw" type="password" autocomplete="off">
   <button id="go">열기</button>
   <div id="err"></div>
 </div></div>
@@ -73,18 +79,18 @@ footer{text-align:center;padding:20px;font-size:11.5px;color:#9ca3af;line-height
     <div class="chips" id="fb"></div>
     <div class="lbl">종류</div>
     <div class="chips" id="ft"></div>
-    <div class="lbl">정렬 / 가격범위 / 견적</div>
+    <div class="lbl">정렬 · 가격범위 · 견적</div>
     <div class="row2">
       <select id="sort">
         <option value="def">기본순</option>
         <option value="asc">단가 낮은순</option>
         <option value="desc">단가 높은순</option>
       </select>
-      <input type="number" id="min" placeholder="최소단가"><span>~</span>
+      <input type="number" id="min" placeholder="최소단가"><span style="font-weight:700;color:#374151">~</span>
       <input type="number" id="max" placeholder="최대단가">
       <input type="number" id="py" placeholder="평수" step="0.1">
-      <label style="font-size:13px"><input type="checkbox" id="vat"> VAT 포함</label>
-      <label style="font-size:13px"><input type="checkbox" id="showcost" checked> 원가 표시</label>
+      <label class="ck"><input type="checkbox" id="vat"> VAT 포함</label>
+      <label class="ck"><input type="checkbox" id="showcost" checked> 원가 표시</label>
       <button class="chip" id="reset">초기화</button>
     </div>
   </div>
